@@ -10,6 +10,7 @@ from __future__ import annotations
 import statistics
 from collections import defaultdict
 from dataclasses import dataclass
+from itertools import pairwise
 
 from phonehome.events import Event
 
@@ -41,7 +42,7 @@ def _score(key: tuple[str, str], evs: list[Event], minimum: int) -> Beacon | Non
     times = _dedupe(sorted(e.ts for e in evs))
     if len(times) < minimum:
         return None
-    gaps = [b - a for a, b in zip(times, times[1:], strict=False)]
+    gaps = [b - a for a, b in pairwise(times)]
     interval = statistics.median(gaps)
     if interval <= 0:
         return None

@@ -100,10 +100,10 @@ def cmd_train(args: argparse.Namespace) -> int:
     from phonehome.domains import split
 
     names = []
-    for line in args.benign.read_text(encoding="utf-8", errors="replace").splitlines():
-        line = line.strip().split(",")[-1]  # accepts "rank,domain" lists too
-        if line and not line.startswith("#"):
-            names.append(split(line.lower())[1])
+    for raw in args.benign.read_text(encoding="utf-8", errors="replace").splitlines():
+        domain = raw.strip().split(",")[-1]  # accepts "rank,domain" lists too
+        if domain and not domain.startswith("#"):
+            names.append(split(domain.lower())[1])
     if len(names) < 100:
         print("phonehome: need at least 100 benign domains to train", file=sys.stderr)
         return 2
