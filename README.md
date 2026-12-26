@@ -1,3 +1,5 @@
+<img src="assets/logo.svg" width="96" height="96" alt="phonehome logo: a house sending a signal">
+
 # phonehome
 
 **Catch malware calling home.** Once ransomware or a backdoor is on a machine, it has to stay in
